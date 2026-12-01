@@ -12,7 +12,7 @@ import { KIND_STYLE } from '../components/kindStyle'
 import { PlaceActions } from '../components/PlaceActions'
 import { SpendTotals } from '../components/SpendTotals'
 import type { EditedItem } from '../lib/edits'
-import { comma, summarizeSpending, totalInKrw } from '../lib/money'
+import { comma, formatTotals, summarizeSpending, totalInKrw } from '../lib/money'
 import { destinationOf, displayPlaceLabel, getPlace, nextSpotInArea, resolveRef } from '../lib/places'
 import { pickRecommendations } from '../lib/recommend'
 import { daysUntil, formatDuration, HOME_TZ, isMarker, LOCAL_TZ, wallClock } from '../lib/time'
@@ -177,7 +177,7 @@ function NowCard({ item, nextItem, onExpense }: { item: EditedItem | null; nextI
           onClick={() => onExpense(item)}
           className="rounded-2xl bg-white px-4 py-3 font-bold text-slate-800 shadow-sm dark:bg-slate-700 dark:text-slate-100"
         >
-          💳 {item.actual ? `${comma(item.actual.amount)}${item.actual.currency === 'VND' ? '동' : '원'}` : '쓴 금액'}
+          💳 {item.spentTotal ? `${formatTotals(item.spentTotal)}${item.spent.length > 1 ? ` (${item.spent.length}건)` : ''} ＋` : '쓴 금액'}
         </button>
         <button
           onClick={() => updateEdit(item.id, { done: !item.done })}

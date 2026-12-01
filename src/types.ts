@@ -30,6 +30,14 @@ export interface Cost {
   currency: 'KRW' | 'VND'
 }
 
+/** 실제로 쓴 금액 내역 한 줄 (같은 곳에서 여러 번 쓰면 여러 줄) */
+export interface SpendEntry extends Cost {
+  /** 입력한 시각 (절대시각 ms) */
+  at?: number
+  /** 무엇에 썼는지 (선택) */
+  memo?: string
+}
+
 /**
  * 장소 참조. 보통은 places.json의 id (예: "alma").
  * "choice:d5-massage"처럼 쓰면 "사용자가 고른 장소"를 뜻해요 (5일차 마사지).

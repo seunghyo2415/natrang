@@ -126,7 +126,7 @@ export function ItemDetailSheet({ item, onClose }: { item: EditedItem; onClose: 
         <h3 className="mb-2 font-bold">⏰ 일정 조정</h3>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => setExpense(true)} className="rounded-xl bg-sky-100 px-4 py-2.5 font-bold text-sky-800 dark:bg-sky-900 dark:text-sky-200">
-            💳 {item.actual ? '쓴 금액 수정' : '쓴 금액'}
+            💳 {item.spentTotal ? '쓴 금액 추가·수정' : '쓴 금액'}
           </button>
           <button
             onClick={() => updateEdit(item.id, { done: !item.done })}

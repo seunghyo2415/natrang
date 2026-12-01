@@ -33,6 +33,38 @@ describe('실제 사용 금액', () => {
     expect(s.budget.vnd).toBe(19_112_000) // 예산은 그대로
   })
 
+  it('같은 곳에서 여러 번 쓴 내역은 합쳐서 계산한다 (점심 400,000 + 300,000동)', () => {
+    const tl = buildEditedTimeline(schedule, {
+      'd3-04': { spent: [{ amount: 400000, currency: 'VND' }, { amount: 300000, currency: 'VND', memo: '음료 추가' }] },
+    })
+    const lunch = tl.find((t) => t.id === 'd3-04')!
+    expect(lunch.spent).toHaveLength(2)
+    expect(lunch.spentTotal).toEqual({ krw: 0, vnd: 700_000 })
+    const s = summarizeSpending(tl)
+    expect(s.actual).toEqual({ krw: 0, vnd: 700_000 })
+    expect(s.enteredCount).toBe(1) // 일정 1곳
+    expect(s.forecast.vnd).toBe(19_112_000 + 50_000) // 예산 650,000 → 실제 700,000
+  })
+
+  it('동과 원을 섞어 쓴 내역도 통화별로 합계가 나온다', () => {
+    const tl = buildEditedTimeline(schedule, {
+      'd3-04': { spent: [{ amount: 500000, currency: 'VND' }, { amount: 10000, currency: 'KRW' }] },
+    })
+    expect(tl.find((t) => t.id === 'd3-04')!.spentTotal).toEqual({ krw: 10_000, vnd: 500_000 })
+  })
+
+  it('예전 버전에서 저장한 금액 하나(actual)도 내역 한 줄로 읽는다', () => {
+    const tl = buildEditedTimeline(schedule, { 'd3-04': { actual: { amount: 720000, currency: 'VND' } } })
+    expect(tl.find((t) => t.id === 'd3-04')!.spent).toEqual([{ amount: 720000, currency: 'VND' }])
+  })
+
+  it('내역이 있으면 예전 actual 은 무시한다', () => {
+    const tl = buildEditedTimeline(schedule, {
+      'd3-04': { actual: { amount: 1, currency: 'VND' }, spent: [{ amount: 100000, currency: 'VND' }] },
+    })
+    expect(tl.find((t) => t.id === 'd3-04')!.spentTotal).toEqual({ krw: 0, vnd: 100_000 })
+  })
+
   it('예산 없던 이동(마사지 픽업)에 금액을 넣으면 실제·최종 예상에 더해진다', () => {
     const tl = buildEditedTimeline(schedule, { 'd2-09': { actual: { amount: 380000, currency: 'VND' } } })
     expect(summarizeSpending(tl).forecast.vnd).toBe(19_112_000 + 380_000)

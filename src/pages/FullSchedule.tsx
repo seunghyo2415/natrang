@@ -6,7 +6,7 @@ import { ItemDetailSheet } from '../components/ItemDetailSheet'
 import { displayPlaceLabel } from '../lib/places'
 import { KIND_STYLE } from '../components/kindStyle'
 import { itemTimeLabel } from '../components/itemTime'
-import { Money } from '../components/Money'
+import { Money, TotalsMoney } from '../components/Money'
 import { SpendTotals } from '../components/SpendTotals'
 import type { EditedItem } from '../lib/edits'
 import { summarizeSpending } from '../lib/money'
@@ -162,13 +162,13 @@ function TimelineRow({
         <div className="mt-2 flex items-end justify-between gap-2">
           <div className="min-w-0 text-sm">
             {item.cost && (
-              <div className={item.actual ? 'text-slate-400 line-through decoration-1' : ''}>
+              <div className={item.spentTotal ? 'text-slate-400 line-through decoration-1' : ''}>
                 예산 <Money cost={item.cost} rate={rate} />
               </div>
             )}
-            {item.actual && (
+            {item.spentTotal && (
               <div className="font-semibold text-emerald-700 dark:text-emerald-400">
-                사용 <Money cost={item.actual} rate={rate} />
+                사용{item.spent.length > 1 && ` (${item.spent.length}건)`} <TotalsMoney t={item.spentTotal} rate={rate} />
               </div>
             )}
           </div>
@@ -178,10 +178,10 @@ function TimelineRow({
               onOpen()
             }}
             className={`shrink-0 rounded-xl px-3 py-2 text-sm font-bold ${
-              item.actual ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200' : 'bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200'
+              item.spentTotal ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200' : 'bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200'
             }`}
           >
-            {item.custom ? '✏️ 수정' : item.actual ? '💳 수정' : '💳 금액 입력'}
+            {item.custom ? '✏️ 수정' : item.spentTotal ? '💳 ＋추가' : '💳 금액 입력'}
           </button>
         </div>
       </div>
@@ -206,7 +206,7 @@ function ExpenseRow({ item, rate, onOpen }: { item: EditedItem; rate: number; on
           {item.note && <span className="ml-1 text-sm text-slate-500"> · {item.note}</span>}
         </span>
         <span className="shrink-0 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-          {item.actual ? <Money cost={item.actual} rate={rate} /> : '금액 없음'}
+          {item.spentTotal ? <TotalsMoney t={item.spentTotal} rate={rate} /> : '금액 없음'}
         </span>
       </button>
     </li>

@@ -61,8 +61,8 @@ export function TripProvider({ children }: { children: ReactNode }) {
     resetEdit: (id) =>
       setEdits((prev) => {
         const next = { ...prev }
-        const actual = prev[id]?.actual
-        if (actual) next[id] = { actual }
+        const { spent, actual } = prev[id] ?? {}
+        if (spent || actual) next[id] = { spent, actual }
         else delete next[id]
         return next
       }),

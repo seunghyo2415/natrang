@@ -1,5 +1,5 @@
 // Money: 금액을 원·동 둘 다 보여 주는 화면 조각
-import { comma, krwToVnd, vndToKrw } from '../lib/money'
+import { comma, formatTotals, krwToVnd, totalInKrw, vndToKrw, type Totals } from '../lib/money'
 import type { Cost } from '../types'
 
 export function Money({ cost, rate }: { cost: Cost; rate: number }) {
@@ -42,5 +42,16 @@ export function MoneyTotal({ krw, vnd, rate }: { krw: number; vnd: number; rate:
         <b>≈{comma(krw + vndToKrw(vnd, rate))}원</b>
       </div>
     </div>
+  )
+}
+
+/** 여러 내역의 합계: 한 통화면 Money 그대로, 섞여 있으면 "20,000동 + 5,000원 (≈…원)" */
+export function TotalsMoney({ t, rate }: { t: Totals; rate: number }) {
+  if (!t.krw) return <Money cost={{ amount: t.vnd, currency: 'VND' }} rate={rate} />
+  if (!t.vnd) return <Money cost={{ amount: t.krw, currency: 'KRW' }} rate={rate} />
+  return (
+    <span>
+      <b>{formatTotals(t)}</b> <span className="text-slate-500 dark:text-slate-400">(≈{comma(totalInKrw(t, rate))}원)</span>
+    </span>
   )
 }

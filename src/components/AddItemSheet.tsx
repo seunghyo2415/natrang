@@ -2,12 +2,14 @@
 // - 💸 지출만 기록: 그랩비·간식·팁처럼 시간을 차지하지 않는 지출
 // - 🗓️ 일정 추가: 새로 생긴 일정 (시작~종료 시간이 있고, "지금 할 일"에도 나옴)
 import { useState } from 'react'
+import { spentOf } from '../lib/edits'
 import { LOCAL_TZ, wallClock } from '../lib/time'
 import { useTrip } from '../state/trip'
 import type { Cost, CustomItem, ItemKind } from '../types'
 import { AmountInput } from './AmountInput'
 import { KIND_STYLE } from './kindStyle'
 import { BigButton, Sheet } from './Sheet'
+import { emptyDraft, SpendEntries, withDraft } from './SpendEntries'
 
 const EXPENSE_CHIPS = ['🚕 그랩', '🥤 음료·간식', '🛒 마트', '🎁 기념품', '💵 팁', '🍜 식사']
 const SCHEDULE_KINDS: ItemKind[] = ['meal', 'cafe', 'shopping', 'massage', 'sightseeing', 'move', 'free', 'rest']
@@ -37,13 +39,13 @@ export function AddItemSheet({ day, editing, onClose }: Props) {
   const [note, setNote] = useState(editing?.note ?? '')
   const [budget, setBudget] = useState<number | null>(editing?.cost?.amount ?? null)
   const [budgetCur, setBudgetCur] = useState<Cost['currency']>(editing?.cost?.currency ?? 'VND')
-  const existingActual = editing ? edits[editing.id]?.actual : undefined
-  const [actual, setActual] = useState<number | null>(existingActual?.amount ?? null)
-  const [actualCur, setActualCur] = useState<Cost['currency']>(existingActual?.currency ?? 'VND')
+  const [entries, setEntries] = useState(editing ? spentOf(edits[editing.id]) : [])
+  const [draft, setDraft] = useState(emptyDraft(entries.at(-1)?.currency ?? 'VND'))
+  const allSpent = withDraft(entries, draft, now)
 
   const isExpense = mode === 'expense'
   const endInvalid = !isExpense && !!end && end <= start
-  const canSave = title.trim() !== '' && !!start && !endInvalid && (!isExpense || !!actual)
+  const canSave = title.trim() !== '' && !!start && !endInvalid && (!isExpense || allSpent.length > 0)
 
   const save = () => {
     const id = editing?.id ?? `c-${Date.now()}`
@@ -61,7 +63,7 @@ export function AddItemSheet({ day, editing, onClose }: Props) {
       cost: !isExpense && budget ? { amount: budget, currency: budgetCur } : undefined,
     }
     saveCustomItem(item)
-    updateEdit(id, { actual: actual ? { amount: actual, currency: actualCur } : undefined })
+    updateEdit(id, { spent: allSpent.length ? allSpent : undefined, actual: undefined })
     onClose()
   }
 
@@ -159,15 +161,15 @@ export function AddItemSheet({ day, editing, onClose }: Props) {
           />
         )}
 
-        <AmountInput
+        <SpendEntries
           label={isExpense ? '쓴 금액 (3명 합계)' : '실제로 쓴 금액 (선택)'}
-          amount={actual}
-          currency={actualCur}
+          entries={entries}
+          onChange={setEntries}
+          draft={draft}
+          onDraft={setDraft}
           rate={rate}
-          onChange={(a, c) => {
-            setActual(a)
-            setActualCur(c)
-          }}
+          now={now}
+          budget={!isExpense && budget ? { amount: budget, currency: budgetCur } : undefined}
         />
 
         <label className="block">

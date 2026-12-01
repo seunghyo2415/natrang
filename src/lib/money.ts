@@ -47,8 +47,17 @@ export interface SpendSummary {
 
 interface SpendInput {
   cost?: Cost
-  actual?: Cost
+  /** 쓴 금액 내역 */
+  spent: Cost[]
   skipped: boolean
+}
+
+/** "20,000동 + 5,000원" 처럼 */
+export function formatTotals(t: Totals): string {
+  const parts = []
+  if (t.vnd) parts.push(`${comma(t.vnd)}동`)
+  if (t.krw) parts.push(`${comma(t.krw)}원`)
+  return parts.join(' + ') || '0원'
 }
 
 export function summarizeSpending(items: SpendInput[]): SpendSummary {
@@ -57,13 +66,14 @@ export function summarizeSpending(items: SpendInput[]): SpendSummary {
   const forecast: (Cost | undefined)[] = []
   for (const it of items) {
     if (!it.skipped) budget.push(it.cost)
-    actual.push(it.actual)
-    forecast.push(it.actual ?? (it.skipped ? undefined : it.cost))
+    actual.push(...it.spent)
+    if (it.spent.length) forecast.push(...it.spent)
+    else if (!it.skipped) forecast.push(it.cost)
   }
   return {
     budget: sumCosts(budget),
     actual: sumCosts(actual),
     forecast: sumCosts(forecast),
-    enteredCount: items.filter((i) => i.actual).length,
+    enteredCount: items.filter((i) => i.spent.length > 0).length,
   }
 }

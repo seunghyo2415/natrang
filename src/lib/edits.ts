@@ -1,6 +1,7 @@
 // edits.ts: 현지에서 일정을 바꿨을 때(수정·건너뛰기·미루기·완료·사용 금액) 원래 일정 위에 덧씌우는 로직.
 // 원본 schedule.json 은 그대로 두고 "바뀐 부분"만 따로 저장해요 → 언제든 원래대로 되돌릴 수 있어요.
-import type { Cost, CustomItem, Schedule } from '../types'
+import type { Cost, CustomItem, Schedule, SpendEntry } from '../types'
+import { sumCosts, type Totals } from './money'
 import { buildTimeline, isMarker, toInstant, type TimedItem } from './time'
 
 export interface ItemEdit {
@@ -16,8 +17,17 @@ export interface ItemEdit {
   extendMin?: number
   /** 완료 표시 */
   done?: boolean
-  /** 실제로 쓴 금액 */
+  /** 실제로 쓴 금액 내역 (여러 번 나눠 쓴 것도 한 줄씩) */
+  spent?: SpendEntry[]
+  /** 예전 버전에서 저장한 "쓴 금액 하나" — 읽을 때 내역 한 줄로 바꿔서 써요 */
   actual?: Cost
+}
+
+/** 저장된 수정에서 쓴 금액 내역 꺼내기 (예전 방식 actual 도 내역 한 줄로) */
+export function spentOf(e: ItemEdit | undefined): SpendEntry[] {
+  if (!e) return []
+  if (e.spent) return e.spent
+  return e.actual ? [e.actual] : []
 }
 
 export type Edits = Record<string, ItemEdit>
@@ -31,8 +41,10 @@ export interface EditedItem extends TimedItem {
   extendedBy: number
   /** 시간·장소·메모를 직접 고쳤는지 */
   edited: boolean
-  /** 실제로 쓴 금액 (입력했을 때만) */
-  actual?: Cost
+  /** 실제로 쓴 금액 내역 (없으면 빈 목록) */
+  spent: SpendEntry[]
+  /** 내역 합계 (입력했을 때만) */
+  spentTotal: Totals | null
 }
 
 /** 미루기를 해도 움직이지 않는 일정 (비행기·공항 수속은 시간이 정해져 있음) */
@@ -98,7 +110,8 @@ export function buildEditedTimeline(schedule: Schedule, edits: Edits, custom: Cu
       shiftedBy: 0,
       extendedBy: e.extendMin ?? 0,
       edited: e.start != null || e.end != null || e.placeLabel != null || e.note != null,
-      actual: e.actual,
+      spent: spentOf(e),
+      spentTotal: spentOf(e).length ? sumCosts(spentOf(e)) : null,
     }
   })
 

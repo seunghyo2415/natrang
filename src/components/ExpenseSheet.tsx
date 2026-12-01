@@ -1,24 +1,26 @@
 // ExpenseSheet: 원래 일정에 "실제로 쓴 금액"을 적는 창
+// 같은 곳에서 여러 번 쓰면 내역을 한 줄씩 추가하고, 합계는 앱이 계산해요.
 import { useState } from 'react'
 import type { EditedItem } from '../lib/edits'
 import { useTrip } from '../state/trip'
-import type { Cost } from '../types'
-import { AmountInput } from './AmountInput'
 import { Money } from './Money'
 import { BigButton, Sheet } from './Sheet'
+import { emptyDraft, SpendEntries, withDraft } from './SpendEntries'
 
 export function ExpenseSheet({ item, onClose }: { item: EditedItem; onClose: () => void }) {
-  const { schedule, updateEdit } = useTrip()
+  const { schedule, now, updateEdit } = useTrip()
   const rate = schedule.vndPerKrw
-  const [amount, setAmount] = useState<number | null>(item.actual?.amount ?? null)
-  const [currency, setCurrency] = useState<Cost['currency']>(item.actual?.currency ?? item.cost?.currency ?? 'VND')
+  const [entries, setEntries] = useState(item.spent)
+  const [draft, setDraft] = useState(emptyDraft(item.spent.at(-1)?.currency ?? item.cost?.currency ?? 'VND'))
 
   const save = () => {
-    updateEdit(item.id, { actual: amount ? { amount, currency } : undefined })
+    const all = withDraft(entries, draft, now)
+    updateEdit(item.id, { spent: all.length ? all : undefined, actual: undefined })
     onClose()
   }
   const clear = () => {
-    updateEdit(item.id, { actual: undefined })
+    if (!window.confirm('입력한 금액 내역을 전부 지울까요?')) return
+    updateEdit(item.id, { spent: undefined, actual: undefined })
     onClose()
   }
 
@@ -30,34 +32,13 @@ export function ExpenseSheet({ item, onClose }: { item: EditedItem; onClose: () 
         {item.note && <div className="mt-1 text-sm text-slate-500 dark:text-slate-400">💬 {item.note}</div>}
       </div>
 
-      <AmountInput
-        label="실제로 쓴 금액 (3명 합계)"
-        amount={amount}
-        currency={currency}
-        rate={rate}
-        onChange={(a, c) => {
-          setAmount(a)
-          setCurrency(c)
-        }}
-      />
-
-      {item.cost && (
-        <button
-          onClick={() => {
-            setAmount(item.cost!.amount)
-            setCurrency(item.cost!.currency)
-          }}
-          className="mt-3 w-full rounded-xl border-2 border-dashed border-slate-300 py-2 font-semibold text-slate-600 dark:border-slate-600 dark:text-slate-300"
-        >
-          예산과 똑같이 썼어요
-        </button>
-      )}
+      <SpendEntries entries={entries} onChange={setEntries} draft={draft} onDraft={setDraft} rate={rate} now={now} budget={item.cost} />
 
       <div className="mt-5 space-y-2">
         <BigButton onClick={save}>저장</BigButton>
-        {item.actual && (
+        {item.spent.length > 0 && (
           <BigButton variant="danger" onClick={clear}>
-            입력한 금액 지우기
+            입력한 금액 전부 지우기
           </BigButton>
         )}
       </div>
