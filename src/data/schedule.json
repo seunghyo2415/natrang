@@ -6,11 +6,11 @@
     "baggage": [
       {
         "label": "가는 편 (에어부산)",
-        "text": "위탁 수하물 포함 (트립닷컴 예약 기준) — 무게·개수는 예약 확인서에서 확인"
+        "text": "위탁 수하물 15kg 포함"
       },
       {
         "label": "오는 편 (트리니티항공)",
-        "text": "항공사가 달라요 — 위탁 수하물 포함 여부를 따로 확인하기"
+        "text": "위탁 수하물 15kg 포함"
       },
       {
         "label": "기내 수하물",
@@ -89,7 +89,7 @@
         { "id": "d1-01", "start": "16:00", "end": "17:00", "tz": "Asia/Seoul", "title": "밀양 출발 → 김해공항 이동", "placeLabel": "밀양 → 김해공항", "from": "miryang", "to": "gimhae-airport", "note": "자가용, 교통상황에 따라 변동", "kind": "move" },
         { "id": "d1-02", "start": "17:00", "end": "18:30", "tz": "Asia/Seoul", "title": "공항 도착 및 출국 수속", "placeLabel": "김해공항", "place": "gimhae-airport", "note": "국제선 체크인 및 보안검색", "kind": "airport" },
         { "id": "d1-03", "start": "18:30", "end": "19:30", "tz": "Asia/Seoul", "title": "탑승구 이동 및 탑승", "placeLabel": "김해공항", "place": "gimhae-airport", "kind": "airport" },
-        { "id": "d1-04", "start": "19:30", "end": "22:40", "tz": "Asia/Seoul", "endTz": "Asia/Ho_Chi_Minh", "title": "부산 → 나트랑 ✈️ BX755", "placeLabel": "김해공항 국제선 → 깜란공항 T2", "from": "gimhae-airport", "to": "camranh-airport", "cost": { "amount": 1138200, "currency": "KRW" }, "note": "에어부산 BX755 (5시간 10분) · 트립닷컴 예약 1인 569,100원 × 2명(발권수수료 포함) · 위탁 수하물 포함", "kind": "flight" },
+        { "id": "d1-04", "start": "19:30", "end": "22:40", "tz": "Asia/Seoul", "endTz": "Asia/Ho_Chi_Minh", "title": "부산 → 나트랑 ✈️ BX755", "placeLabel": "김해공항 국제선 → 깜란공항 T2", "from": "gimhae-airport", "to": "camranh-airport", "cost": { "amount": 1138200, "currency": "KRW" }, "note": "에어부산 BX755 (5시간 10분) · 트립닷컴 예약 1인 569,100원 × 2명(발권수수료 포함) · 위탁 수하물 15kg 포함", "kind": "flight" },
         { "id": "d1-05", "start": "22:40", "end": "23:30", "tz": "Asia/Ho_Chi_Minh", "title": "나트랑 도착 및 입국 수속", "placeLabel": "깜란공항 T2", "place": "camranh-airport", "note": "예상 시간", "kind": "airport" },
         { "id": "d1-06", "start": "23:30", "end": "23:45", "tz": "Asia/Ho_Chi_Minh", "title": "유심/eSIM 확인 및 환전", "placeLabel": "깜란공항", "place": "camranh-airport", "note": "늦은 시간이라 환전소 운영 여부 확인 — 그랩 비용 정도만 소액 환전", "kind": "prep" },
         { "id": "d1-07", "start": "23:45", "end": "00:00", "tz": "Asia/Ho_Chi_Minh", "endDayOffset": 1, "title": "공항 → 투아나 호텔 이동", "placeLabel": "깜란공항 → 투아나 호텔 깜란 리조트", "from": "camranh-airport", "to": "tuana", "cost": { "amount": 100000, "currency": "VND" }, "note": "그랩 (차로 약 6분), 호텔 공항 셔틀 없음", "kind": "move" },
@@ -177,7 +177,7 @@
       "date": "2026-12-21",
       "weekday": "월",
       "items": [
-        { "id": "d6-01", "start": "01:40", "end": "08:20", "tz": "Asia/Ho_Chi_Minh", "endTz": "Asia/Seoul", "title": "나트랑 → 부산 ✈️ TW042", "placeLabel": "깜란공항 T2 → 김해공항 국제선", "from": "camranh-airport", "to": "gimhae-airport", "note": "트리니티항공 TW042 (4시간 40분) · 가는 편과 항공사가 달라 위탁 수하물 포함 여부 따로 확인", "kind": "flight" },
+        { "id": "d6-01", "start": "01:40", "end": "08:20", "tz": "Asia/Ho_Chi_Minh", "endTz": "Asia/Seoul", "title": "나트랑 → 부산 ✈️ TW042", "placeLabel": "깜란공항 T2 → 김해공항 국제선", "from": "camranh-airport", "to": "gimhae-airport", "note": "트리니티항공 TW042 (4시간 40분) · 위탁 수하물 15kg 포함", "kind": "flight" },
         { "id": "d6-02", "start": "08:20", "tz": "Asia/Seoul", "title": "김해공항 도착, 여행 종료", "placeLabel": "김해공항", "place": "gimhae-airport", "kind": "end" }
       ]
     }
