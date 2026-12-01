@@ -294,7 +294,7 @@ function BeforeTrip() {
         <div className="text-slate-500">나트랑 출발까지</div>
         <div className="my-1 text-6xl font-black text-sky-600 dark:text-sky-400">{d === 0 ? 'D-DAY' : `D-${d}`}</div>
         <div className="text-slate-600 dark:text-slate-300">
-          {first.date.replaceAll('-', '.')} ({first.weekday}) · 3박 5일
+          {first.date.replaceAll('-', '.')} ({first.weekday}) · 4박 6일
         </div>
         <div className="mt-3 rounded-2xl bg-sky-50 px-4 py-2 dark:bg-slate-900">
           첫 일정: <b>{wallClock(firstItem.startMs, firstItem.tz).time} 🇰🇷 {firstItem.title}</b>
@@ -335,7 +335,7 @@ function AfterTrip() {
         <div className="text-5xl">🏠</div>
         <h2 className="mt-2 text-2xl font-bold">여행이 끝났어요. 수고하셨어요!</h2>
         <p className="mt-1 text-slate-600 dark:text-slate-300">
-          {schedule.days[0].date.replaceAll('-', '.')} ~ {schedule.days[schedule.days.length - 1].date.slice(5).replace('-', '.')} · 나트랑 3박 5일
+          {schedule.days[0].date.replaceAll('-', '.')} ~ {schedule.days[schedule.days.length - 1].date.slice(5).replace('-', '.')} · 나트랑 4박 6일
         </p>
       </section>
       <section className={card}>

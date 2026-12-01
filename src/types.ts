@@ -32,7 +32,7 @@ export interface Cost {
 
 /**
  * 장소 참조. 보통은 places.json의 id (예: "alma").
- * "choice:d4-massage"처럼 쓰면 "사용자가 고른 장소"를 뜻해요 (4일차 마사지).
+ * "choice:d5-massage"처럼 쓰면 "사용자가 고른 장소"를 뜻해요 (5일차 마사지).
  */
 export type PlaceRef = string
 
@@ -46,7 +46,9 @@ export interface ScheduleItem {
   tz: TimeZone
   /** 종료 시각의 시간대 (비행처럼 시작과 다를 때만) */
   endTz?: TimeZone
-  /** 종료가 다음 날이면 1 (예: 23:30 → 00:05) */
+  /** 시작이 그날 날짜의 다음 날 새벽이면 1 (예: 1일차 밤 일정인데 00:00 시작) */
+  startDayOffset?: number
+  /** 종료가 시작한 날의 다음 날이면 1 (예: 23:30 → 00:05) */
   endDayOffset?: number
   title: string
   /** 엑셀에 적힌 장소 글자 그대로 */

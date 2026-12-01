@@ -50,7 +50,7 @@ export function ItemDetailSheet({ item, onClose }: { item: EditedItem; onClose: 
         )}
       </div>
 
-      {/* 장소 고르기 (2일차 카페·점심, 3일차 저녁, 4일차 마사지) */}
+      {/* 장소 고르기 (3일차 카페·점심, 4일차 저녁, 5일차 마사지) */}
       {choice && (
         <section className="mb-4">
           <h3 className="mb-2 font-bold">🔀 {choice.label}</h3>
@@ -65,7 +65,7 @@ export function ItemDetailSheet({ item, onClose }: { item: EditedItem; onClose: 
               </button>
             ))}
           </div>
-          {choice.key === 'd4-massage' && <p className="mt-1 text-sm text-slate-500">고른 곳으로 4일차 이동·마사지·샤워 일정의 길찾기가 바뀌어요</p>}
+          {choice.key === 'd5-massage' && <p className="mt-1 text-sm text-slate-500">고른 곳으로 5일차 이동·마사지·샤워 일정의 길찾기가 바뀌어요</p>}
         </section>
       )}
 
@@ -181,7 +181,7 @@ function EditForm({ item, onDone }: { item: EditedItem; onDone: () => void }) {
   const [end, setEnd] = useState(e.end ?? original.end ?? '')
   const [placeLabel, setPlaceLabel] = useState(e.placeLabel ?? original.placeLabel)
   const [note, setNote] = useState(e.note ?? original.note ?? '')
-  // 자정을 넘기는 일정(4일차 탑승)은 종료가 시작보다 작아도 정상
+  // 자정을 넘기는 일정(5일차 공항 수속)은 종료가 시작보다 작아도 정상
   const crossesMidnight = !!original.endDayOffset
   const invalid = !!end && !crossesMidnight && end <= start
 

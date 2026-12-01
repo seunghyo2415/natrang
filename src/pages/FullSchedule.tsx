@@ -1,4 +1,4 @@
-// 「전체」 탭: 1~5일차 일정을 날짜 탭 + 세로 타임라인으로 + 예산/실제 사용 합계
+// 「전체」 탭: 1~6일차 일정을 날짜 탭 + 세로 타임라인으로 + 예산/실제 사용 합계
 import { useState } from 'react'
 import { AddItemSheet } from '../components/AddItemSheet'
 import { ExpenseSheet } from '../components/ExpenseSheet'

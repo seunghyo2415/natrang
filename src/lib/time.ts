@@ -67,7 +67,7 @@ export function buildTimeline(schedule: Pick<Schedule, 'days'>): TimedItem[] {
   const flat: { day: ScheduleDay; item: ScheduleItem; startMs: number }[] = []
   for (const day of schedule.days) {
     for (const item of day.items) {
-      flat.push({ day, item, startMs: toInstant(day.date, item.start, item.tz) })
+      flat.push({ day, item, startMs: toInstant(day.date, item.start, item.tz, item.startDayOffset ?? 0) })
     }
   }
   flat.sort((a, b) => a.startMs - b.startMs)
@@ -81,7 +81,7 @@ export function buildTimeline(schedule: Pick<Schedule, 'days'>): TimedItem[] {
       // 지출만 기록한 항목: 시작 = 끝 (한 순간)
       return { ...item, day: day.day, date: day.date, startMs, endMs: startMs, openEnded: false }
     } else if (item.end) {
-      endMs = toInstant(day.date, item.end, item.endTz ?? item.tz, item.endDayOffset ?? 0)
+      endMs = toInstant(day.date, item.end, item.endTz ?? item.tz, (item.startDayOffset ?? 0) + (item.endDayOffset ?? 0))
     } else if (nextReal) {
       // 종료시간 없음 → 다음 일정 시작까지
       endMs = nextReal.startMs

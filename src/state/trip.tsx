@@ -21,7 +21,7 @@ interface TripValue {
   updateEdit: (id: string, patch: Partial<ItemEdit>) => void
   /** 시간·장소·메모·건너뛰기·미루기를 원래대로 (사용 금액은 남김) */
   resetEdit: (id: string) => void
-  /** 사용자가 고른 장소 (예: { "d4-massage": "ocean-spa", "d2-06": "dinos-gelato" }) */
+  /** 사용자가 고른 장소 (예: { "d5-massage": "ocean-spa", "d3-06": "dinos-gelato" }) */
   choices: Record<string, string>
   setChoice: (key: string, placeId: string) => void
   /** 직접 추가한 일정·지출 */
@@ -37,9 +37,10 @@ const TripContext = createContext<TripValue | null>(null)
 
 export function TripProvider({ children }: { children: ReactNode }) {
   const { now, isFake } = useNow()
-  const [edits, setEdits] = useStoredState<Edits>('edits', {})
-  const [choices, setChoices] = useStoredState<Record<string, string>>('choices', {})
-  const [customItems, setCustomItems] = useStoredState<CustomItem[]>('customItems', [])
+  // 12/1 일정 대수정(4박 6일)으로 일정 번호가 바뀌어서, 예전 번호로 저장된 값이 엉뚱한 일정에 붙지 않게 저장 이름을 바꿨어요 (-v2)
+  const [edits, setEdits] = useStoredState<Edits>('edits-v2', {})
+  const [choices, setChoices] = useStoredState<Record<string, string>>('choices-v2', {})
+  const [customItems, setCustomItems] = useStoredState<CustomItem[]>('customItems-v2', [])
   const [checks, setChecks] = useStoredState<Record<string, boolean>>('checks', {})
 
   const timeline = useMemo(() => buildEditedTimeline(schedule, edits, customItems), [edits, customItems])
