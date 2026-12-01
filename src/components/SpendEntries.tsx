@@ -1,11 +1,13 @@
 // SpendEntries: "쓴 금액"을 여러 번 나눠 적는 내역 목록 + 합계 + 추가 입력칸
 // 예) 같은 식당에서 처음 10,000동, 나중에 10,000동 더 → 두 줄로 적으면 합계 20,000동을 알아서 계산해요.
-import { useState } from 'react'
 import { comma, sumCosts } from '../lib/money'
 import { LOCAL_TZ, wallClock } from '../lib/time'
 import type { Cost, SpendEntry } from '../types'
 import { AmountInput } from './AmountInput'
 import { Money, TotalsMoney } from './Money'
+
+/** 메모 빠른 입력 */
+const MEMO_CHIPS = ['🍽️ 식사', '🥤 음료', '🍺 술', '🍦 간식', '💵 팁', '🚕 그랩', '🛒 마트', '🎁 기념품']
 
 export interface SpendDraft {
   amount: number | null
@@ -39,13 +41,11 @@ interface Props {
 }
 
 export function SpendEntries({ entries, onChange, draft, onDraft, rate, now, budget, label = '실제로 쓴 금액 (3명 합계)' }: Props) {
-  const [showMemo, setShowMemo] = useState(draft.memo !== '')
   const total = sumCosts(entries)
 
   const add = () => {
     onChange(withDraft(entries, draft, now))
     onDraft(emptyDraft(draft.currency))
-    setShowMemo(false)
   }
   const remove = (i: number) => {
     const e = entries[i]
@@ -109,18 +109,29 @@ export function SpendEntries({ entries, onChange, draft, onDraft, rate, now, bud
         rate={rate}
         onChange={(amount, currency) => onDraft({ ...draft, amount, currency })}
       />
-      {showMemo ? (
-        <input
-          className="mt-2 w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-2.5 outline-none focus:border-sky-500 dark:border-slate-600 dark:bg-slate-900"
-          value={draft.memo}
-          onChange={(e) => onDraft({ ...draft, memo: e.target.value })}
-          placeholder="무엇에 썼나요? 예: 음료 추가"
-        />
-      ) : (
-        <button onClick={() => setShowMemo(true)} className="mt-1 text-sm font-semibold text-sky-700 dark:text-sky-300">
-          ＋ 메모 달기
-        </button>
-      )}
+      {/* 무엇에 썼는지 (선택) */}
+      <input
+        className="mt-2 w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-2.5 outline-none focus:border-sky-500 dark:border-slate-600 dark:bg-slate-900"
+        value={draft.memo}
+        onChange={(e) => onDraft({ ...draft, memo: e.target.value })}
+        placeholder="📝 무엇에 썼나요? (선택) 예: 음료 추가"
+        aria-label="메모"
+      />
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {MEMO_CHIPS.map((c) => {
+          const word = c.slice(c.indexOf(' ') + 1)
+          const on = draft.memo === word
+          return (
+            <button
+              key={c}
+              onClick={() => onDraft({ ...draft, memo: on ? '' : word })}
+              className={`rounded-full px-3 py-1.5 text-sm ${on ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-700'}`}
+            >
+              {c}
+            </button>
+          )
+        })}
+      </div>
 
       <div className="mt-3 flex gap-2">
         <button

@@ -169,6 +169,9 @@ function TimelineRow({
             {item.spentTotal && (
               <div className="font-semibold text-emerald-700 dark:text-emerald-400">
                 사용{item.spent.length > 1 && ` (${item.spent.length}건)`} <TotalsMoney t={item.spentTotal} rate={rate} />
+                {item.spent.some((e) => e.memo) && (
+                  <div className="text-xs font-normal text-slate-500 dark:text-slate-400">📝 {item.spent.map((e) => e.memo).filter(Boolean).join(' · ')}</div>
+                )}
               </div>
             )}
           </div>
