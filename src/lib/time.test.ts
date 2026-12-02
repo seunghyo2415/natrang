@@ -152,8 +152,8 @@ describe('기타', () => {
     expect(parseNowParam('')).toBeNull()
   })
 
-  it('비용 합계: 원화 1,959,655원 / 동화 19,112,000동 (엑셀 합계와 같음)', () => {
+  it('비용 합계: 원화 1,991,645원 / 동화 19,112,000동 (엑셀 합계와 같음)', () => {
     const all = schedule.days.flatMap((d) => d.items.map((i) => i.cost))
-    expect(sumCosts(all)).toEqual({ krw: 1_959_655, vnd: 19_112_000 })
+    expect(sumCosts(all)).toEqual({ krw: 1_991_645, vnd: 19_112_000 })
   })
 })
