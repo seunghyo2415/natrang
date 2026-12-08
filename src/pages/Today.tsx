@@ -281,11 +281,11 @@ function TodaySummary({ items }: { items: EditedItem[] }) {
 // ───────── 여행 전 ─────────
 
 function BeforeTrip() {
-  const { now, schedule, status, checks } = useTrip()
+  const { now, schedule, status, checks, customChecks } = useTrip()
   const first = schedule.days[0]
   const d = daysUntil(now, first.date)
   const firstItem = status.next!
-  const resv = checklists.reservations.items
+  const resv = [...checklists.reservations.items, ...(customChecks.reservations ?? [])]
   const resvDone = resv.filter((i) => checks[i.id]).length
 
   return (
@@ -316,7 +316,7 @@ function BeforeTrip() {
         </span>
       </TabLink>
 
-      <Checklist title={`🎒 ${checklists.packing.title}`} items={checklists.packing.items} />
+      <Checklist title={`🎒 ${checklists.packing.title}`} items={checklists.packing.items} listKey="packing" />
     </>
   )
 }

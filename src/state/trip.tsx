@@ -35,6 +35,15 @@ interface TripValue {
   /** 체크리스트 체크 상태 */
   checks: Record<string, boolean>
   toggleCheck: (id: string) => void
+  /** 내가 직접 추가한 체크리스트 항목 (목록 이름별, 예: { packing: [...] }) */
+  customChecks: Record<string, ChecklistItem[]>
+  addCustomCheck: (list: string, text: string) => void
+  deleteCustomCheck: (list: string, id: string) => void
+}
+
+export interface ChecklistItem {
+  id: string
+  text: string
 }
 
 const TripContext = createContext<TripValue | null>(null)
@@ -46,6 +55,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [choices, setChoices] = useStoredState<Record<string, string>>('choices-v2', {})
   const [customItems, setCustomItems] = useStoredState<CustomItem[]>('customItems-v2', [])
   const [checks, setChecks] = useStoredState<Record<string, boolean>>('checks', {})
+  const [customChecks, setCustomChecks] = useStoredState<Record<string, ChecklistItem[]>>('customChecks', {})
 
   const timeline = useMemo(() => buildEditedTimeline(schedule, edits, customItems), [edits, customItems])
   const status = useMemo(() => {
@@ -91,6 +101,17 @@ export function TripProvider({ children }: { children: ReactNode }) {
     },
     checks,
     toggleCheck: (id) => setChecks((prev) => ({ ...prev, [id]: !prev[id] })),
+    customChecks,
+    addCustomCheck: (list, text) =>
+      setCustomChecks((prev) => ({ ...prev, [list]: [...(prev[list] ?? []), { id: `u-${list}-${Date.now()}`, text }] })),
+    deleteCustomCheck: (list, id) => {
+      setCustomChecks((prev) => ({ ...prev, [list]: (prev[list] ?? []).filter((i) => i.id !== id) }))
+      setChecks((prev) => {
+        const next = { ...prev }
+        delete next[id]
+        return next
+      })
+    },
   }
 
   return <TripContext.Provider value={value}>{children}</TripContext.Provider>

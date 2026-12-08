@@ -19,8 +19,8 @@ export default function Check() {
 
       <Calculator rate={schedule.vndPerKrw} rateDate={rateInfo.rateDate} />
 
-      <Checklist title={`📞 ${checklists.reservations.title}`} items={checklists.reservations.items} />
-      <Checklist title={`🎒 ${checklists.packing.title}`} items={checklists.packing.items} />
+      <Checklist title={`📞 ${checklists.reservations.title}`} items={checklists.reservations.items} listKey="reservations" />
+      <Checklist title={`🎒 ${checklists.packing.title}`} items={checklists.packing.items} listKey="packing" />
 
       {/* 주의사항 (접었다 펴기) */}
       <section className="space-y-2">
