@@ -4,7 +4,7 @@ import type { Schedule } from '../types'
 import { buildEditedTimeline } from './edits'
 import { wallClock } from './time'
 
-const schedule = scheduleJson as Schedule
+const schedule = { ...scheduleJson, vndPerKrw: 19.46 } as Schedule
 const find = (tl: ReturnType<typeof buildEditedTimeline>, id: string) => tl.find((t) => t.id === id)!
 const vn = (ms: number) => wallClock(ms, 'Asia/Ho_Chi_Minh').time
 

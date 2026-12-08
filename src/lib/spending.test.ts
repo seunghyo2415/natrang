@@ -6,7 +6,7 @@ import { buildEditedTimeline } from './edits'
 import { summarizeSpending } from './money'
 import { getTripStatus } from './time'
 
-const schedule = scheduleJson as Schedule
+const schedule = { ...scheduleJson, vndPerKrw: 19.46 } as Schedule
 
 const grab: CustomItem = {
   id: 'c-grab', day: 3, start: '15:20', tz: 'Asia/Ho_Chi_Minh', title: '그랩', placeLabel: '',

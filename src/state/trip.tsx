@@ -2,6 +2,7 @@
 // 비유: 여러 방(탭)에서 같이 보는 거실 화이트보드. 한 탭에서 일정을 미루면 다른 탭에도 바로 반영돼요.
 // React에서는 이런 공용 상태를 Context(컨텍스트)라고 불러요.
 import { createContext, useContext, useMemo, type ReactNode } from 'react'
+import rateJson from '../data/rate.json'
 import scheduleJson from '../data/schedule.json'
 import { buildEditedTimeline, type EditedItem, type Edits, type ItemEdit } from '../lib/edits'
 import { useNow } from '../lib/now'
@@ -9,7 +10,10 @@ import { useStoredState } from '../lib/storage'
 import { getTripStatus, type TripStatus } from '../lib/time'
 import type { CustomItem, Schedule } from '../types'
 
-export const schedule = scheduleJson as Schedule
+/** 환율 정보: 매일 아침 9시쯤 GitHub이 인터넷에서 받아 와서 앱을 다시 배포해요 (scripts/fetch-rate.mjs) */
+export const rateInfo = rateJson as { vndPerKrw: number; rateDate: string | null; fetchedAt: string | null; source: string }
+
+export const schedule = { ...scheduleJson, vndPerKrw: rateInfo.vndPerKrw } as Schedule
 
 interface TripValue {
   schedule: Schedule

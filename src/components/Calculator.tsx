@@ -1,10 +1,18 @@
 // Calculator: 원 ↔ 동 계산기 (한쪽에 입력하면 다른 쪽이 바로 계산)
 import { useState } from 'react'
 import { comma, krwToVnd, vndToKrw } from '../lib/money'
+import { HOME_TZ, wallClock } from '../lib/time'
 
 const BILLS = [10_000, 20_000, 50_000, 100_000, 200_000, 500_000]
 
-export function Calculator({ rate }: { rate: number }) {
+/** 환율 기준 시각 → "12/9 09:00 기준" (한국 시간) */
+function rateWhen(iso: string | null): string {
+  if (!iso) return '고정값'
+  const w = wallClock(Date.parse(iso), HOME_TZ)
+  return `${Number(w.date.slice(5, 7))}/${Number(w.date.slice(8))} ${w.time} 기준`
+}
+
+export function Calculator({ rate, rateDate }: { rate: number; rateDate?: string | null }) {
   const [vnd, setVnd] = useState<number | null>(null)
   const [krw, setKrw] = useState<number | null>(null)
 
@@ -39,7 +47,9 @@ export function Calculator({ rate }: { rate: number }) {
         <span className="absolute right-4 top-1/2 -translate-y-1/2 text-lg font-bold text-slate-500">원</span>
       </label>
       <div className="mt-2 flex justify-between text-sm text-slate-500 dark:text-slate-400">
-        <span>환율 1원 = {rate}동</span>
+        <span>
+          환율 1원 = {rate}동 <span className="text-xs">({rateWhen(rateDate ?? null)})</span>
+        </span>
         <button onClick={() => (setVnd(null), setKrw(null))} className="font-semibold text-sky-700 dark:text-sky-300">
           지우기
         </button>

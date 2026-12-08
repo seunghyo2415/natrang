@@ -133,7 +133,7 @@ export interface FlightInfo {
 export interface Schedule {
   tripName: string
   flightInfo: FlightInfo
-  /** 1원 = 몇 동 */
+  /** 1원 = 몇 동 — rate.json(매일 아침 자동 업데이트)에서 채워 넣어요 */
   vndPerKrw: number
   choices: Record<string, Choice>
   days: ScheduleDay[]

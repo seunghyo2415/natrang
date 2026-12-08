@@ -6,7 +6,7 @@ import type { Schedule } from '../types'
 import { sumCosts } from './money'
 import { buildTimeline, daysUntil, formatDuration, getTripStatus, parseNowParam, toInstant, wallClock } from './time'
 
-const schedule = scheduleJson as Schedule
+const schedule = { ...scheduleJson, vndPerKrw: 19.46 } as Schedule
 const timeline = buildTimeline(schedule)
 /** 테스트 편의: "2026-12-18T15:20+07:00" → 절대시각 */
 const at = (iso: string) => Date.parse(iso)

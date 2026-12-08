@@ -5,7 +5,7 @@ import { Calculator } from '../components/Calculator'
 import { Checklist } from '../components/Checklist'
 import { FlightCard } from '../components/FlightCard'
 import { emergency, tipGroups } from '../lib/tips'
-import { useTrip } from '../state/trip'
+import { rateInfo, useTrip } from '../state/trip'
 
 const card = 'rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800'
 
@@ -17,7 +17,7 @@ export default function Check() {
     <div className="space-y-4 p-4">
       <h2 className="text-2xl font-bold">✅ 체크</h2>
 
-      <Calculator rate={schedule.vndPerKrw} />
+      <Calculator rate={schedule.vndPerKrw} rateDate={rateInfo.rateDate} />
 
       <Checklist title={`📞 ${checklists.reservations.title}`} items={checklists.reservations.items} />
       <Checklist title={`🎒 ${checklists.packing.title}`} items={checklists.packing.items} />

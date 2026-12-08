@@ -6,7 +6,7 @@ import { destinationOf, displayPlaceLabel, nextSpotInArea } from './places'
 import { buildTimeline } from './time'
 import { emergency, tipsFor } from './tips'
 
-const schedule = scheduleJson as Schedule
+const schedule = { ...scheduleJson, vndPerKrw: 19.46 } as Schedule
 const item = (id: string) => {
   const d = schedule.days.find((d) => d.items.some((i) => i.id === id))!
   return { ...d.items.find((i) => i.id === id)!, day: d.day }
