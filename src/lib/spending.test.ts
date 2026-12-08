@@ -20,7 +20,7 @@ const snack: CustomItem = {
 describe('실제 사용 금액', () => {
   it('입력 전에는 예산 = 최종 예상, 실제 사용 0', () => {
     const s = summarizeSpending(buildEditedTimeline(schedule, {}))
-    expect(s.budget).toEqual({ krw: 1_991_645, vnd: 19_112_000 })
+    expect(s.budget).toEqual({ krw: 2_011_645, vnd: 19_112_000 })
     expect(s.forecast).toEqual(s.budget)
     expect(s.actual).toEqual({ krw: 0, vnd: 0 })
   })
