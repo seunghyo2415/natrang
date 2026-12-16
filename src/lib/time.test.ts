@@ -39,7 +39,7 @@ describe('타임라인 만들기', () => {
     }
   })
 
-  it('가는 비행기: 서울 19:30 출발 → 베트남 22:40 도착 = 5시간 10분', () => {
+  it('가는 비행기: 서울 20:45 출발 → 베트남 23:55 도착 = 5시간 10분', () => {
     const f = timeline.find((t) => t.id === 'd1-04')!
     expect(formatDuration(f.endMs - f.startMs)).toBe('5시간 10분')
   })
@@ -61,9 +61,9 @@ describe('타임라인 만들기', () => {
     expect(t.day).toBe(5)
   })
 
-  it('종료시간 없는 항목은 다음 일정 시작까지 이어진다 (1일차 투아나 체크인 17일 00:00 → 2일차 기상)', () => {
+  it('종료시간 없는 항목은 다음 일정 시작까지 이어진다 (1일차 투아나 체크인 17일 01:15 → 2일차 기상)', () => {
     const rest = timeline.find((t) => t.id === 'd1-08')!
-    expect(rest.startMs).toBe(at('2026-12-17T00:00+07:00'))
+    expect(rest.startMs).toBe(at('2026-12-17T01:15+07:00'))
     expect(rest.openEnded).toBe(true)
     expect(rest.endMs).toBe(at('2026-12-17T08:00+07:00'))
   })
@@ -100,6 +100,13 @@ describe('지금 무엇을 할 차례인지 판정', () => {
     expect(s.current?.id).toBe('d2-14')
     expect(s.next?.id).toBe('d3-01')
     expect(s.dayNumber).toBe(2)
+  })
+
+  it('첫날 자정 넘어 입국 수속: 베트남 17일 00:30 → 입국 수속 중(1일차), 다음은 eSIM 확인', () => {
+    const s = statusAt('2026-12-17T00:30+07:00')
+    expect(s.current?.id).toBe('d1-05')
+    expect(s.next?.id).toBe('d1-06')
+    expect(s.dayNumber).toBe(1)
   })
 
   it('첫날 자정 넘어: 베트남 17일 02:00 → 투아나 호텔 휴식(1일차)', () => {

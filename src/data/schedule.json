@@ -28,7 +28,7 @@
           "code": "PUS",
           "terminal": "국제선",
           "date": "2026-12-16",
-          "time": "19:30",
+          "time": "20:45",
           "tz": "Asia/Seoul"
         },
         "arrive": {
@@ -36,7 +36,7 @@
           "code": "CXR",
           "terminal": "T2",
           "date": "2026-12-16",
-          "time": "22:40",
+          "time": "23:55",
           "tz": "Asia/Ho_Chi_Minh"
         },
         "scheduleItemId": "d1-04",
@@ -86,13 +86,13 @@
       "weekday": "수",
       "items": [
         { "id": "d1-01", "start": "16:00", "end": "17:00", "tz": "Asia/Seoul", "title": "밀양 출발 → 김해공항 이동", "placeLabel": "밀양 → 김해공항", "from": "miryang", "to": "gimhae-airport", "note": "자가용, 교통상황에 따라 변동", "kind": "move" },
-        { "id": "d1-02", "start": "17:00", "end": "18:30", "tz": "Asia/Seoul", "title": "공항 도착 및 출국 수속", "placeLabel": "김해공항", "place": "gimhae-airport", "note": "국제선 체크인 및 보안검색", "kind": "airport" },
-        { "id": "d1-03", "start": "18:30", "end": "19:30", "tz": "Asia/Seoul", "title": "탑승구 이동 및 탑승", "placeLabel": "김해공항", "place": "gimhae-airport", "kind": "airport" },
-        { "id": "d1-04", "start": "19:30", "end": "22:40", "tz": "Asia/Seoul", "endTz": "Asia/Ho_Chi_Minh", "title": "부산 → 나트랑 ✈️ BX755", "placeLabel": "김해공항 국제선 → 깜란공항 T2", "from": "gimhae-airport", "to": "camranh-airport", "cost": { "amount": 1190190, "currency": "KRW" }, "note": "에어부산 BX755 (5시간 10분) · 항공권 1,190,190원 (비행기값 + 변경수수료) · 위탁 수하물 15kg 포함", "kind": "flight" },
-        { "id": "d1-05", "start": "22:40", "end": "23:30", "tz": "Asia/Ho_Chi_Minh", "title": "나트랑 도착 및 입국 수속", "placeLabel": "깜란공항 T2", "place": "camranh-airport", "note": "예상 시간", "kind": "airport" },
-        { "id": "d1-06", "start": "23:30", "end": "23:45", "tz": "Asia/Ho_Chi_Minh", "title": "유심/eSIM 확인 및 환전", "placeLabel": "깜란공항", "place": "camranh-airport", "note": "늦은 시간이라 환전소 운영 여부 확인 — 그랩 비용 정도만 소액 환전", "kind": "prep" },
-        { "id": "d1-07", "start": "23:45", "end": "00:00", "tz": "Asia/Ho_Chi_Minh", "endDayOffset": 1, "title": "공항 → 투아나 호텔 이동", "placeLabel": "깜란공항 → 투아나 호텔 깜란 리조트", "from": "camranh-airport", "to": "tuana", "cost": { "amount": 100000, "currency": "VND" }, "note": "그랩 (차로 약 6분), 호텔 공항 셔틀 없음", "kind": "move" },
-        { "id": "d1-08", "start": "00:00", "tz": "Asia/Ho_Chi_Minh", "startDayOffset": 1, "title": "체크인 및 휴식", "placeLabel": "투아나 호텔 깜란 리조트", "place": "tuana", "cost": { "amount": 22000, "currency": "KRW" }, "note": "16일 체크인으로 예약 완료 (22,000원) · \"16일 밤 늦게 도착\" 메시지 남기기", "kind": "checkin" }
+        { "id": "d1-02", "start": "17:00", "end": "19:45", "tz": "Asia/Seoul", "title": "공항 도착 및 출국 수속", "placeLabel": "김해공항", "place": "gimhae-airport", "note": "국제선 체크인 및 보안검색 · 비행기가 75분 늦춰져서 공항에서 여유 있음", "kind": "airport" },
+        { "id": "d1-03", "start": "19:45", "end": "20:45", "tz": "Asia/Seoul", "title": "탑승구 이동 및 탑승", "placeLabel": "김해공항", "place": "gimhae-airport", "kind": "airport" },
+        { "id": "d1-04", "start": "20:45", "end": "23:55", "tz": "Asia/Seoul", "endTz": "Asia/Ho_Chi_Minh", "title": "부산 → 나트랑 ✈️ BX755", "placeLabel": "김해공항 국제선 → 깜란공항 T2", "from": "gimhae-airport", "to": "camranh-airport", "cost": { "amount": 1190190, "currency": "KRW" }, "note": "에어부산 BX755 (5시간 10분) · 항공사 사정으로 19:30 → 20:45 출발로 변경됨 · 항공권 1,190,190원 (비행기값 + 변경수수료) · 위탁 수하물 15kg 포함", "kind": "flight" },
+        { "id": "d1-05", "start": "23:55", "end": "00:45", "tz": "Asia/Ho_Chi_Minh", "endDayOffset": 1, "title": "나트랑 도착 및 입국 수속", "placeLabel": "깜란공항 T2", "place": "camranh-airport", "note": "예상 시간", "kind": "airport" },
+        { "id": "d1-06", "start": "00:45", "end": "01:00", "tz": "Asia/Ho_Chi_Minh", "startDayOffset": 1, "title": "유심/eSIM 확인 및 환전", "placeLabel": "깜란공항", "place": "camranh-airport", "note": "늦은 시간이라 환전소 운영 여부 확인 — 그랩 비용 정도만 소액 환전", "kind": "prep" },
+        { "id": "d1-07", "start": "01:00", "end": "01:15", "tz": "Asia/Ho_Chi_Minh", "startDayOffset": 1, "title": "공항 → 투아나 호텔 이동", "placeLabel": "깜란공항 → 투아나 호텔 깜란 리조트", "from": "camranh-airport", "to": "tuana", "cost": { "amount": 100000, "currency": "VND" }, "note": "그랩 (차로 약 6분), 호텔 공항 셔틀 없음", "kind": "move" },
+        { "id": "d1-08", "start": "01:15", "tz": "Asia/Ho_Chi_Minh", "startDayOffset": 1, "title": "체크인 및 휴식", "placeLabel": "투아나 호텔 깜란 리조트", "place": "tuana", "cost": { "amount": 22000, "currency": "KRW" }, "note": "16일 체크인으로 예약 완료 (22,000원) · \"16일 밤 늦게 도착\" 메시지 남기기", "kind": "checkin" }
       ]
     },
     {
